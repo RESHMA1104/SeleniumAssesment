@@ -1,0 +1,28 @@
+package seleAssesment;
+import java.time.Duration;
+import java.util.List;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+public class Assesment {
+	public static void main(String[] args) {
+		WebDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+		driver.get("https://demoblaze.com/");
+		driver.findElement(By.id("login2")).click();
+		WebElement username = driver.findElement(By.id("loginusername"));
+		username.sendKeys("KiotAdmin");
+		WebElement password = driver.findElement(By.id("loginpassword"));
+		password.sendKeys("Kiot@123");
+		driver.findElement(By.xpath("//button[@onclick=\"logIn()\"]")).click();
+		if(driver.findElement(By.id("nameofuser")) != null) {
+			System.out.println("Login Successful");
+		}
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+		List<WebElement> options=wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.xpath("//a[text()='Laptops']")));
+	}
+}

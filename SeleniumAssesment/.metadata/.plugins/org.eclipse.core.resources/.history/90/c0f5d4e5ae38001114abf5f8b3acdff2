@@ -1,0 +1,21 @@
+package seleAssesment;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.Keys;
+public class Assesment {
+	public static void main(String[] args) {
+		WebDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.get("https://demoblaze.com/");
+		driver.findElement(By.id("login2")).click();
+		WebElement username = driver.findElement(By.id("loginusername"));
+		username.sendKeys("KiotAdmin");
+		WebElement password = driver.findElement(By.id("loginpassword"));
+		username.sendKeys("Kiot@123");
+		driver.findElement(By.xpath("//button[@onclick=\"logIn()\"]")).click();
+		
+	}
+
+}

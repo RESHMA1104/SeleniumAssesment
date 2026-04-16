@@ -1,0 +1,55 @@
+package seleAssesment;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+public class Assesment {
+	public static void main(String[] args) {
+		WebDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+		driver.get("https://demoblaze.com/");
+		driver.findElement(By.id("login2")).click();
+		WebElement username = driver.findElement(By.id("loginusername"));
+		username.sendKeys("KiotAdmin");
+		WebElement password = driver.findElement(By.id("loginpassword"));
+		password.sendKeys("Kiot@123");
+		driver.findElement(By.xpath("//button[@onclick=\"logIn()\"]")).click();
+		if(driver.findElement(By.id("nameofuser")) != null) {
+			System.out.println("Login Successful");
+		}
+		 By laptopLocator = By.xpath("//a[text()='Laptops']");
+	        wait.until(ExpectedConditions.elementToBeClickable(laptopLocator)).click();
+	        wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.className("hrefch")));
+	        List<WebElement> products = driver.findElements(By.className("hrefch"));
+	        List<String> productNames = new ArrayList<>();
+	        for (WebElement product : products) {
+	            productNames.add(product.getText());
+	        }
+	        Collections.sort(productNames);
+	        Set<String> sortedSet = new LinkedHashSet<>(productNames);
+	        System.out.println("Sorted Laptop List:");
+	        for (String name : sortedSet) {
+	            System.out.println(name);
+	        }
+	        WebElement macbook = wait.until(
+	                ExpectedConditions.visibilityOfElementLocated(By.linkText("MacBook Pro"))
+	        );
+	        JavascriptExecutor js = (JavascriptExecutor) driver;
+	        js.executeScript("arguments[0].scrollIntoView(true);", macbook);
+	        Actions action = new Actions(driver);
+	        action.moveToElement(macbook).perform();
+	        System.out.println("Found Laptop: " + macbook.getText());
+	}
+
+}
